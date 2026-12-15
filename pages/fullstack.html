@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is Full Stack Development? | Anish Timilsena</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <img src="../images/anish.jpg" alt="" class="logo-photo"> Anish Timilsena
+                </a>
+                <button class="menu-btn" aria-label="Open menu">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="fullstack.html" class="active">Full Stack</a></li>
+                    <li><a href="html.html">HTML</a></li>
+                    <li><a href="css.html">CSS</a></li>
+                    <li><a href="bootstrap.html">Bootstrap</a></li>
+                    <li><a href="javascript.html">JavaScript</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-banner">
+        <div class="container">
+            <span class="section-pill">SECTION 01</span>
+            <h1>What is Full Stack Development?</h1>
+            <p>Connecting the frontend, backend, and database into one working web application.</p>
+        </div>
+    </div>
+
+    <section>
+        <div class="container content content-card">
+
+            <h2>Overview</h2>
+            <p>Full stack development means building across all three layers of a web application: the part the user sees in the browser (<strong>Frontend</strong>), the logic running on the server (<strong>Backend</strong>), and permanent data storage (<strong>Database</strong>). A full stack developer understands how all three connect and can build a complete feature from the user interface down to the stored data.</p>
+            <p>The word "stack" refers to the group of technologies used together—such as <strong>MERN</strong> (MongoDB, Express, React, Node.js) or <strong>LAMP</strong> (Linux, Apache, MySQL, PHP). Alongside these, developers use <strong>Git/GitHub</strong> for version control and <strong>REST APIs</strong> (usually sending JSON) so the frontend and backend can communicate.</p>
+
+            <h2>Static vs Dynamic Websites</h2>
+            <ul>
+                <li><strong>Static website:</strong> The server sends the exact same HTML files to every visitor. Content only changes when the developer edits the source files.</li>
+                <li><strong>Dynamic web app:</strong> Content updates depending on who is logged in or what they request, because the server queries a database and builds the response on the spot.</li>
+            </ul>
+
+            <h2>The Three Main Layers</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Layer</th>
+                        <th>What It Does</th>
+                        <th>Tools Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Frontend</strong> (client side)</td>
+                        <td>Everything the user sees and clicks in the browser: layout, forms, styling, animations, and quick input checks before sending data to the server.</td>
+                        <td>HTML5, CSS3, Bootstrap, JavaScript, React</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Backend</strong> (server side)</td>
+                        <td>Runs on a remote server hidden from the user. It checks logins and passwords, runs business logic, and decides what data to send back.</td>
+                        <td>Node.js + Express, PHP, Python (Django/Flask)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Database</strong> (storage)</td>
+                        <td>Saves user accounts, messages, grades, and products permanently so nothing is lost when the browser closes or the server restarts.</td>
+                        <td>MySQL, PostgreSQL, MongoDB</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- LIVE DEMO -->
+            <div class="demo-box" id="demo">
+                <span class="tag">Live Demo</span>
+                <h3>Interactive Login Request Flow</h3>
+                <p>Click <strong>Next step</strong> to trace how a login request moves from the Browser to the Server, queries the Database, and returns to the user.</p>
+
+                <div class="stack-diagram">
+                    <div class="layer" id="layer-0">
+                        <h4>Browser</h4>
+                        <small>HTML / CSS / JS</small>
+                    </div>
+                    <div class="arrow">&#8644;</div>
+                    <div class="layer" id="layer-1">
+                        <h4>Server</h4>
+                        <small>Node.js / Express</small>
+                    </div>
+                    <div class="arrow">&#8644;</div>
+                    <div class="layer" id="layer-2">
+                        <h4>Database</h4>
+                        <small>MySQL / MongoDB</small>
+                    </div>
+                </div>
+
+                <div class="step-info" id="stepInfo">Click "Next step" to start.</div>
+                <div style="text-align:center">
+                    <button class="btn" id="nextStep">Next step</button>
+                    <button class="btn btn-outline" id="resetSteps">Reset</button>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <h3>What I Learned</h3>
+                <p>Full stack isn't about memorising every framework—it's about understanding how a request travels from the browser to the server, checks the database, and comes back as JSON or HTML. Next I want to connect a frontend project to my own Node.js + Express backend and database.</p>
+            </div>
+
+            <div class="page-nav" id="this-site">
+                <a href="../index.html">&larr; Home</a>
+                <a href="html.html">Next: HTML &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner"><img src="../images/anish.jpg" alt="" class="footer-photo"><p>&copy; <span id="year">2026</span> Anish Timilsena. All rights reserved.</p></div>
+    </footer>
+
+    <button id="topBtn" title="Back to top">&#8593;</button>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const steps = [
+            { layer: 0, text: "1. User types their email + password and clicks Login." },
+            { layer: 0, text: "2. JavaScript checks the boxes aren't empty, then sends a POST request to /login." },
+            { layer: 1, text: "3. The server receives the request and reads the email and password." },
+            { layer: 2, text: "4. Server asks the database: SELECT * FROM users WHERE email = '...'" },
+            { layer: 2, text: "5. Database finds the user and sends back their saved record." },
+            { layer: 1, text: "6. Server checks the password. It matches, so it creates a login session." },
+            { layer: 0, text: "7. Server replies with JSON and the browser opens the dashboard. Done!" }
+        ];
+
+        let current = 0;
+        const layers = document.querySelectorAll('.layer');
+        const info = document.getElementById('stepInfo');
+
+        document.getElementById('nextStep').addEventListener('click', function () {
+            if (current >= steps.length) {
+                info.textContent = "That's the full round trip. Click Reset to watch it again.";
+                return;
+            }
+            layers.forEach(l => l.classList.remove('highlight'));
+            document.getElementById('layer-' + steps[current].layer).classList.add('highlight');
+            info.textContent = steps[current].text;
+            current++;
+        });
+
+        document.getElementById('resetSteps').addEventListener('click', function () {
+            current = 0;
+            layers.forEach(l => l.classList.remove('highlight'));
+            info.textContent = 'Click "Next step" to start.';
+        });
+    </script>
+</body>
+</html>

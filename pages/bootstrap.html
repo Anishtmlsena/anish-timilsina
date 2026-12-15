@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Framework | Anish Timilsena</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .size-btns { display: flex; gap: 6px; }
+        .size-btn {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+        .size-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        .preview-area {
+            background: #f3f4f6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        #siteFrame {
+            width: 100%;
+            height: 700px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            transition: width 0.35s ease;
+        }
+        .preview-note {
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+            padding: 10px;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <img src="../images/anish.jpg" alt="" class="logo-photo"> Anish Timilsena
+                </a>
+                <button class="menu-btn" aria-label="Open menu">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="fullstack.html">Full Stack</a></li>
+                    <li><a href="html.html">HTML</a></li>
+                    <li><a href="css.html">CSS</a></li>
+                    <li><a href="bootstrap.html" class="active">Bootstrap</a></li>
+                    <li><a href="javascript.html">JavaScript</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-banner">
+        <div class="container">
+            <span class="section-pill">SECTION 04</span>
+            <h1>Bootstrap Framework</h1>
+            <p>Responsive 12-column grid, navbar, carousel, cards, accordion, and modal built with Bootstrap 5.3.</p>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+
+            <div class="content-card content demo-intro">
+                <h2>What is Bootstrap?</h2>
+                <p>Bootstrap is an open-source CSS and JavaScript framework that speeds up UI development using a responsive grid, utility classes, and ready-made components. Bootstrap 5 runs on plain JavaScript (no jQuery) and can be linked directly via CDN.</p>
+
+                <h2>The 12-Column Grid System</h2>
+                <p>Bootstrap divides every <code>.row</code> into 12 equal columns. Breakpoint prefixes control how many columns an element spans on different screen sizes:</p>
+                <table>
+                    <thead><tr><th>Prefix</th><th>Screen Width</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><td>(none)</td><td>&lt; 576px (phone)</td><td><code>col-12</code> (1 card per row)</td></tr>
+                        <tr><td><code>sm</code></td><td>&ge; 576px</td><td><code>col-sm-6</code> (2 cards per row)</td></tr>
+                        <tr><td><code>md</code></td><td>&ge; 768px (tablet)</td><td><code>col-md-4</code> (3 cards per row)</td></tr>
+                        <tr><td><code>lg</code></td><td>&ge; 992px (laptop)</td><td><code>col-lg-3</code> (4 cards per row)</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>Utilities &amp; Components</h2>
+                <p>Spacing helpers (<code>py-5</code>, <code>mb-3</code>), colour classes (<code>bg-dark</code>, <code>btn-warning</code>), and interactive components (<code>navbar</code>, <code>carousel</code>, <code>card</code>, <code>accordion</code>, <code>modal</code>) work out of the box using <code>data-bs-*</code> attributes.</p>
+                <p><strong>Try it below:</strong> switch between <strong>Phone / Tablet / Laptop</strong> widths, click <strong>Order</strong> on any drink to open the Bootstrap modal, and test the FAQ accordion.</p>
+            </div>
+
+            <div class="demo-stage" id="demo">
+                <div class="demo-stage-bar">
+                    <span>Live Demo &middot; Himalayan Roast Coffee Shop</span>
+                    <div class="size-btns">
+                        <button class="size-btn" data-width="390px">Phone</button>
+                        <button class="size-btn" data-width="780px">Tablet</button>
+                        <button class="size-btn active" data-width="100%">Laptop</button>
+                    </div>
+                </div>
+                <div class="preview-area">
+                    <iframe id="siteFrame" src="../demos/bootstrap-site.html" title="Himalayan Roast Bootstrap demo"></iframe>
+                </div>
+                <div class="preview-note">Preview width: <strong id="widthLabel">full</strong></div>
+            </div>
+
+            <div class="content-card content" style="margin-top: 24px;">
+                <div class="reflection" style="margin-top: 0;">
+                    <h3>What I Learned</h3>
+                    <p>Understanding plain CSS Flexbox first made Bootstrap's grid easy to pick up because it uses Flexbox underneath. Bootstrap is great for rapid prototyping, though custom colours help avoid a generic template look.</p>
+                </div>
+            </div>
+
+            <div class="page-nav">
+                <a href="css.html">&larr; CSS</a>
+                <a href="javascript.html">Next: JavaScript &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner"><img src="../images/anish.jpg" alt="" class="footer-photo"><p>&copy; <span id="year">2026</span> Anish Timilsena. All rights reserved.</p></div>
+    </footer>
+
+    <button id="topBtn" title="Back to top">&#8593;</button>
+    <script src="../js/main.js"></script>
+    <script>
+        const frame = document.getElementById('siteFrame');
+        const widthLabel = document.getElementById('widthLabel');
+        const sizeBtns = document.querySelectorAll('.size-btn');
+
+        sizeBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                sizeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                frame.style.width = btn.dataset.width;
+                widthLabel.textContent = btn.dataset.width === '100%' ? 'full' : btn.dataset.width;
+            });
+        });
+    </script>
+</body>
+</html>

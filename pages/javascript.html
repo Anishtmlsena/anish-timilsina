@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript | Anish Timilsena</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .hub .tool {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            background: #f9fafb;
+        }
+        .hub .tool:last-child { margin-bottom: 0; }
+        .hub .tool h2 { font-size: 1.1rem; color: var(--ink); margin-bottom: 4px; border: none; padding: 0; margin-top: 0; }
+        .hub .note { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+        .hub button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.92rem;
+        }
+        .hub button:hover { background: var(--accent-dark); }
+        .task-form { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .task-form input[type="text"] { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; }
+        .task-form select { padding: 9px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; }
+        .filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+        .hub .filter-btn { background: white; color: var(--text); border: 1px solid var(--border); padding: 4px 14px; font-size: 0.84rem; }
+        .hub .filter-btn:hover { background: #f3f4f6; }
+        .hub .filter-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+        #taskCount { margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+        #taskList { list-style: none; background: white; border: 1px solid var(--border); border-radius: 8px; }
+        .task-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--border); gap: 10px; }
+        .task-item:last-child { border-bottom: none; }
+        .task-item.done span { text-decoration: line-through; color: #9ca3af; }
+        .task-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+        .prio { font-size: 0.72rem; padding: 1px 8px; border-radius: 10px; font-weight: 600; background: #f3f4f6; color: var(--muted); }
+        .prio-High { background: #fee2e2; color: #b91c1c; }
+        .hub .del-btn { background: white; color: #b91c1c; border: 1px solid #fecaca; padding: 3px 10px; font-size: 0.8rem; }
+        .hub .del-btn:hover { background: #fee2e2; }
+        .empty-msg { color: var(--muted); padding: 12px 14px; }
+        #qProgress { font-size: 0.85rem; color: var(--muted); }
+        #qText { font-size: 1.05rem; color: var(--ink); margin: 6px 0; }
+        .options { display: grid; gap: 8px; margin: 14px 0; }
+        .hub .opt-btn { text-align: left; background: white; color: var(--text); padding: 10px 14px; border: 1px solid var(--border); }
+        .hub .opt-btn:hover { background: #f3f4f6; }
+        .hub .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .hub .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        #qFeedback { font-weight: 600; min-height: 24px; }
+        .quote-box { background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; margin-top: 12px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <img src="../images/anish.jpg" alt="" class="logo-photo"> Anish Timilsena
+                </a>
+                <button class="menu-btn" aria-label="Open menu">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="fullstack.html">Full Stack</a></li>
+                    <li><a href="html.html">HTML</a></li>
+                    <li><a href="css.html">CSS</a></li>
+                    <li><a href="bootstrap.html">Bootstrap</a></li>
+                    <li><a href="javascript.html" class="active">JavaScript</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-banner">
+        <div class="container">
+            <span class="section-pill">SECTION 05</span>
+            <h1>JavaScript</h1>
+            <p>DOM updates, events, <code>localStorage</code> persistence, and live <code>fetch()</code> API calls.</p>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+
+            <div class="content-card content demo-intro">
+                <h2>What is JavaScript?</h2>
+                <p>If HTML is the structure and CSS is the styling, JavaScript (JS) is the behaviour and logic. It runs in the browser so pages can respond to clicks, form submits, and typing without reloading—and with <strong>Node.js</strong>, JS also runs on the server.</p>
+
+                <h2>DOM Updates, Events &amp; localStorage</h2>
+                <p>JavaScript reads and updates HTML through the Document Object Model (DOM) using <code>document.querySelector()</code>, <code>document.createElement()</code>, and <code>addEventListener()</code>. To keep data saved across page refreshes without a backend database, <code>localStorage</code> stores text using <code>JSON.stringify()</code> and <code>JSON.parse()</code>.</p>
+
+                <h2>Async JavaScript &amp; fetch()</h2>
+                <p>Fetching live data from an API takes time, so JavaScript uses <code>async / await</code> with <code>fetch()</code> and <code>try / catch</code> so the browser stays responsive while waiting for a reply:</p>
+<pre><code>// Save tasks in browser storage
+localStorage.setItem('tasks', JSON.stringify(tasks));
+
+// Load live JSON from an API
+const res = await fetch('https://api.adviceslip.com/advice');
+const data = await res.json();</code></pre>
+                <p><strong>Try it below:</strong> add a task and refresh the page to test <code>localStorage</code>, take the 5-question quiz, or click <strong>Get Advice</strong> to fetch live API data.</p>
+            </div>
+
+            <div class="demo-stage" id="demo">
+                <div class="demo-stage-bar">
+                    <span>Live Demo &middot; Student Study Hub</span>
+                    <small>DOM &middot; Events &middot; localStorage &middot; fetch()</small>
+                </div>
+                <div class="demo-stage-body hub">
+
+                    <div class="tool">
+                        <h2>1. Assignment Task Manager</h2>
+                        <p class="note">Tasks are saved in your browser's <code>localStorage</code>, so they stay after a refresh.</p>
+
+                        <form class="task-form" id="taskForm">
+                            <input type="text" id="taskInput" placeholder="e.g. Finish the CSS section" required>
+                            <select id="taskPrio">
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                            <button type="submit">Add Task</button>
+                        </form>
+
+                        <div class="filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="done">Completed</button>
+                            <span id="taskCount"></span>
+                        </div>
+
+                        <ul id="taskList"></ul>
+                    </div>
+
+                    <div class="tool">
+                        <h2>2. Web Dev Mini-Quiz</h2>
+                        <p id="qProgress"></p>
+                        <h3 id="qText"></h3>
+                        <div class="options" id="qOptions"></div>
+                        <p id="qFeedback"></p>
+                        <button id="nextQBtn" style="display:none">Next Question</button>
+                    </div>
+
+                    <div class="tool">
+                        <h2>3. Live API Fetch (async / await)</h2>
+                        <p class="note">Gets a random piece of advice from <code>api.adviceslip.com</code> using <code>fetch()</code>.</p>
+                        <button id="fetchBtn">Get Advice</button>
+                        <div class="quote-box" id="adviceBox">Click the button to load advice from the API.</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="content-card content" style="margin-top: 24px;">
+                <div class="reflection" style="margin-top: 0;">
+                    <h3>What I Learned</h3>
+                    <p>Building the task manager helped me understand state management: every add, toggle, or delete updates the data array, saves to <code>localStorage</code>, and re-renders the DOM cleanly. Next I want to connect <code>fetch()</code> to my own Node.js REST API.</p>
+                </div>
+            </div>
+
+            <div class="page-nav">
+                <a href="bootstrap.html">&larr; Bootstrap</a>
+                <a href="../index.html">Back to Home &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner"><img src="../images/anish.jpg" alt="" class="footer-photo"><p>&copy; <span id="year">2026</span> Anish Timilsena. All rights reserved.</p></div>
+    </footer>
+
+    <button id="topBtn" title="Back to top">&#8593;</button>
+    <script src="../js/main.js"></script>
+    <script>
+        /* 1. TASK MANAGER */
+        const STORAGE_KEY = 'anish_tasks';
+        let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+            { id: 1, text: 'Read the assignment brief', prio: 'High', done: true },
+            { id: 2, text: 'Test HTML5 form checks', prio: 'Medium', done: false }
+        ];
+        let currentFilter = 'all';
+
+        const taskForm = document.getElementById('taskForm');
+        const taskInput = document.getElementById('taskInput');
+        const taskPrio = document.getElementById('taskPrio');
+        const taskList = document.getElementById('taskList');
+        const taskCount = document.getElementById('taskCount');
+
+        function saveTasks() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        }
+
+        function renderTasks() {
+            taskList.innerHTML = '';
+            const visible = tasks.filter(function (t) {
+                if (currentFilter === 'active') return !t.done;
+                if (currentFilter === 'done') return t.done;
+                return true;
+            });
+
+            if (visible.length === 0) {
+                taskList.innerHTML = '<li class="empty-msg">No tasks here.</li>';
+            }
+
+            visible.forEach(function (task) {
+                const li = document.createElement('li');
+                li.className = 'task-item' + (task.done ? ' done' : '');
+
+                const left = document.createElement('div');
+                left.className = 'task-left';
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = task.done;
+                cb.addEventListener('change', function () {
+                    task.done = cb.checked;
+                    saveTasks();
+                    renderTasks();
+                });
+
+                const span = document.createElement('span');
+                span.textContent = task.text;
+
+                const badge = document.createElement('small');
+                badge.className = 'prio prio-' + task.prio;
+                badge.textContent = task.prio;
+
+                left.appendChild(cb);
+                left.appendChild(span);
+                left.appendChild(badge);
+
+                const del = document.createElement('button');
+                del.className = 'del-btn';
+                del.textContent = 'Delete';
+                del.addEventListener('click', function () {
+                    tasks = tasks.filter(t => t.id !== task.id);
+                    saveTasks();
+                    renderTasks();
+                });
+
+                li.appendChild(left);
+                li.appendChild(del);
+                taskList.appendChild(li);
+            });
+
+            const leftCount = tasks.filter(t => !t.done).length;
+            taskCount.textContent = leftCount + ' remaining';
+        }
+
+        taskForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const text = taskInput.value.trim();
+            if (!text) return;
+            tasks.push({ id: Date.now(), text: text, prio: taskPrio.value, done: false });
+            taskInput.value = '';
+            saveTasks();
+            renderTasks();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderTasks();
+            });
+        });
+
+        renderTasks();
+
+        /* 2. QUIZ */
+        const questions = [
+            { q: 'Which HTML tag is best for the main menu links?', opts: ['<div class="nav">', '<nav>', '<section>', '<aside>'], ans: 1 },
+            { q: 'Which CSS rule stops padding and border from making a box wider?', opts: ['box-sizing: border-box', 'display: flex', 'overflow: hidden', 'position: relative'], ans: 0 },
+            { q: 'How many columns does the Bootstrap grid have in one row?', opts: ['6', '10', '12', '16'], ans: 2 },
+            { q: 'Which method turns a JavaScript array into text for localStorage?', opts: ['JSON.parse()', 'JSON.stringify()', 'Array.toText()', 'Object.keys()'], ans: 1 },
+            { q: 'In the full stack, which part usually talks to the database?', opts: ['CSS', 'The browser DOM', 'The backend server', 'Bootstrap'], ans: 2 }
+        ];
+
+        let qIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        const qProgress = document.getElementById('qProgress');
+        const qText = document.getElementById('qText');
+        const qOptions = document.getElementById('qOptions');
+        const qFeedback = document.getElementById('qFeedback');
+        const nextQBtn = document.getElementById('nextQBtn');
+
+        function loadQuestion() {
+            answered = false;
+            qFeedback.textContent = '';
+            nextQBtn.style.display = 'none';
+
+            if (qIndex >= questions.length) {
+                qProgress.textContent = 'Finished!';
+                qText.textContent = 'You scored ' + score + ' out of ' + questions.length + '.';
+                qOptions.innerHTML = '';
+                nextQBtn.textContent = 'Restart Quiz';
+                nextQBtn.style.display = 'inline-block';
+                return;
+            }
+
+            const item = questions[qIndex];
+            qProgress.textContent = 'Question ' + (qIndex + 1) + ' of ' + questions.length;
+            qText.textContent = item.q;
+            qOptions.innerHTML = '';
+            nextQBtn.textContent = 'Next Question';
+
+            item.opts.forEach(function (opt, idx) {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.textContent = opt;
+                btn.addEventListener('click', function () {
+                    if (answered) return;
+                    answered = true;
+                    const allBtns = qOptions.querySelectorAll('.opt-btn');
+                    if (idx === item.ans) {
+                        btn.classList.add('correct');
+                        qFeedback.textContent = 'Correct!';
+                        score++;
+                    } else {
+                        btn.classList.add('wrong');
+                        allBtns[item.ans].classList.add('correct');
+                        qFeedback.textContent = 'Not quite. The right answer is in green.';
+                    }
+                    nextQBtn.style.display = 'inline-block';
+                });
+                qOptions.appendChild(btn);
+            });
+        }
+
+        nextQBtn.addEventListener('click', function () {
+            if (qIndex >= questions.length) { qIndex = 0; score = 0; }
+            else { qIndex++; }
+            loadQuestion();
+        });
+
+        loadQuestion();
+
+        /* 3. FETCH API */
+        const fetchBtn = document.getElementById('fetchBtn');
+        const adviceBox = document.getElementById('adviceBox');
+        const offlineBackup = [
+            'Break big problems into small functions and test each one.',
+            'Always check the browser console when something looks broken.',
+            'Commit your code to Git before trying a big change.'
+        ];
+
+        fetchBtn.addEventListener('click', async function () {
+            adviceBox.textContent = 'Loading...';
+            try {
+                const res = await fetch('https://api.adviceslip.com/advice', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                adviceBox.textContent = '"' + data.slip.advice + '"';
+            } catch (err) {
+                const fallback = offlineBackup[Math.floor(Math.random() * offlineBackup.length)];
+                adviceBox.textContent = '"' + fallback + '" (offline backup, could not reach the API)';
+            }
+        });
+    </script>
+</body>
+</html>

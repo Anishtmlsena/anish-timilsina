@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ePortfolio of Anish Timilsena - CET138 Full Stack Development">
+    <title>Anish Timilsena | ePortfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="images/anish.jpg" alt="" class="logo-photo"> Anish Timilsena
+                </a>
+                <button class="menu-btn" aria-label="Open menu">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="pages/fullstack.html">Full Stack</a></li>
+                    <li><a href="pages/html.html">HTML</a></li>
+                    <li><a href="pages/css.html">CSS</a></li>
+                    <li><a href="pages/bootstrap.html">Bootstrap</a></li>
+                    <li><a href="pages/javascript.html">JavaScript</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="status-pill"><span class="dot"></span> Open to junior developer roles</span>
+                <h1>Hi, I'm <span>Anish Timilsena</span></h1>
+                <div class="hero-sub">Learning to be a <span id="typing"></span></div>
+                <p>I'm a computing student from Nepal who enjoys building websites. I like turning ideas into clean, simple pages that work well on any screen, and I'm working step by step towards becoming a full stack developer.</p>
+                <div class="hero-buttons">
+                    <a href="#sections" class="btn">See My Work</a>
+                    <a href="#about" class="btn btn-outline">About Me</a>
+                </div>
+
+                <ul class="hero-stats">
+                    <li><strong>5</strong><span>Topics covered</span></li>
+                    <li><strong>5</strong><span>Working demos</span></li>
+                    <li><strong>100%</strong><span>Hand-coded</span></li>
+                </ul>
+            </div>
+
+            <div class="hero-photo-wrap">
+                <div class="hero-photo-frame">
+                    <img src="images/anish.jpg" alt="Photo of Anish Timilsena" class="hero-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="paper-band">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="subtitle">A quick intro and where I am right now</p>
+
+            <div class="about">
+                <div class="about-text">
+                    <div class="about-id">
+                        <img src="images/anish.jpg" alt="Anish Timilsena" class="about-photo">
+                        <div>
+                            <h3>Anish Timilsena</h3>
+                            <small>Computing Undergraduate &middot; Nepal</small>
+                        </div>
+                    </div>
+                    <p>I'm Anish, a computing student from Nepal. I first got into making websites when I tried to build a simple page for my friend's local futsal team and realised I didn't know how any of it worked. Since then I have been learning step by step, starting with plain HTML and moving on to CSS, Bootstrap, and JavaScript.</p>
+                    <p>I enjoy the frontend part because you can see what you built right away in the browser, and this module also got me curious about how the server and database side work. My goal is to keep improving so I can apply for junior full stack developer jobs after graduation.</p>
+
+                    <ul class="mini-facts">
+                        <li><span>Module</span><strong>CET138 Full Stack</strong></li>
+                        <li><span>Goal</span><strong>Junior Full Stack Role</strong></li>
+                        <li><span>Core Tools</span><strong>HTML, CSS, Bootstrap, JS</strong></li>
+                    </ul>
+                </div>
+
+                <div class="skills-box">
+                    <h3>What I've Practiced So Far</h3>
+                    <div class="skill">
+                        <div class="skill-name"><span>HTML5</span><span>90%</span></div>
+                        <div class="bar"><div class="bar-fill" data-width="90%"></div></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-name"><span>CSS3</span><span>80%</span></div>
+                        <div class="bar"><div class="bar-fill" data-width="80%"></div></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-name"><span>Bootstrap 5</span><span>75%</span></div>
+                        <div class="bar"><div class="bar-fill" data-width="75%"></div></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-name"><span>JavaScript</span><span>70%</span></div>
+                        <div class="bar"><div class="bar-fill" data-width="70%"></div></div>
+                    </div>
+
+                    <div class="tool-chips">
+                        <span>VS Code</span>
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>Chrome DevTools</span>
+                        <span>Figma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTIONS -->
+    <section id="sections">
+        <div class="container">
+            <h2 class="section-title">Portfolio Sections</h2>
+            <p class="subtitle">Pick any topic below to read my notes and test the working example</p>
+
+            <div class="card-grid">
+                <a class="card" href="pages/fullstack.html">
+                    <div class="card-head">
+                        <span class="num">01</span>
+                        <span class="topic-tag">Big Picture</span>
+                    </div>
+                    <h3>What is Full Stack Development?</h3>
+                    <p>Frontend, backend, and database explained simply, plus a clickable diagram showing what happens when you log in.</p>
+                    <span class="card-link">Read section &rarr;</span>
+                </a>
+                <a class="card" href="pages/html.html">
+                    <div class="card-head">
+                        <span class="num">02</span>
+                        <span class="topic-tag">Structure</span>
+                    </div>
+                    <h3>HTML</h3>
+                    <p>Clean page tags, forms, and built-in checks. The live example is a junior developer job application form.</p>
+                    <span class="card-link">Read section &rarr;</span>
+                </a>
+                <a class="card" href="pages/css.html">
+                    <div class="card-head">
+                        <span class="num">03</span>
+                        <span class="topic-tag">Design</span>
+                    </div>
+                    <h3>CSS</h3>
+                    <p>Box model, Flexbox, Grid, hover effects, and mobile screens. Comes with a playground where you can test them live.</p>
+                    <span class="card-link">Read section &rarr;</span>
+                </a>
+                <a class="card" href="pages/bootstrap.html">
+                    <div class="card-head">
+                        <span class="num">04</span>
+                        <span class="topic-tag">Framework</span>
+                    </div>
+                    <h3>Bootstrap Framework</h3>
+                    <p>The 12-column grid and ready-made parts, used to build a coffee shop page that fits both phones and laptops.</p>
+                    <span class="card-link">Read section &rarr;</span>
+                </a>
+                <a class="card" href="pages/javascript.html">
+                    <div class="card-head">
+                        <span class="num">05</span>
+                        <span class="topic-tag">Logic</span>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Changing the page with code, saving tasks in the browser, a short quiz, and loading live data from an API.</p>
+                    <span class="card-link">Read section &rarr;</span>
+                </a>
+                <a class="card" href="pages/fullstack.html#this-site">
+                    <div class="card-head">
+                        <span class="num">06</span>
+                        <span class="topic-tag">Note</span>
+                    </div>
+                    <h3>How I Made This Site</h3>
+                    <p>This whole site is hand-coded with HTML, CSS, and JavaScript, including the typing effect, mobile menu, live demos, and skill bars.</p>
+                    <span class="card-link">See how &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner">
+            <img src="images/anish.jpg" alt="" class="footer-photo">
+            <p>&copy; <span id="year">2026</span> Anish Timilsena. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="topBtn" title="Back to top">&#8593;</button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
